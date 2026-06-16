@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Profil</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .profile-header {
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .profile-picture {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #4285f4;
+        }
+        .info-row {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        .info-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 120px;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px 5px;
+            text-decoration: none;
+            border-radius: 5px;
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-logout {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-header">
+            <img th:src="${picture}" class="profile-picture"/>
+            <h1>Mon Profil Google</h1>
+        </div>
+        
+        <div class="info-row">
+            <span class="info-label">Nom :</span>
+            <span th:text="${name}">Nom non disponible</span>
+        </div>
+        
+        <div class="info-row">
+            <span class="info-label">Email :</span>
+            <span th:text="${email}">Email non disponible</span>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/" class="button">Accueil</a>
+            <a href="/logout" class="button btn-logout">Déconnexion</a>
+        </div>
+    </div>
+</body>
+</html>
